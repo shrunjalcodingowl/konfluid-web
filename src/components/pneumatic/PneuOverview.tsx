@@ -1,0 +1,15 @@
+import { ActionLink } from "@/components/site/ActionLink";
+import { Reveal } from "@/components/site/Reveal";
+import { Container, SectionHeading } from "@/components/site/Section";
+import { PNEUMATIC_CATEGORIES } from "@/lib/pneumatic";
+
+const FAMILIES = [
+  { label: "Motion & control", note: "Cylinders, valves & index units" },
+  { label: "Vacuum", note: "Components & system components" },
+  { label: "Supporting portfolio", note: "Auxiliary & general purpose valves" },
+  { label: "Specialized categories", note: "Clean room, gas control & electric actuation" },
+] as const;
+
+export function PneuOverview() {
+  return <section className="relative overflow-hidden bg-background py-20 sm:py-28"><div className="tech-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(70%_60%_at_70%_40%,black,transparent)]" aria-hidden="true"/><Container className="relative"><div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"><Reveal><SectionHeading eyebrow="Portfolio Overview" title="One Portfolio Across Pneumatic Motion, Control and Vacuum" description="KonFluid's documented CKD offering brings together core pneumatic components and distinct specialist categories. The structure helps engineering, maintenance and procurement teams begin with the requirement rather than a long catalogue."/><dl className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2"><div className="border-l-2 border-primary/40 pl-4"><dt className="eyebrow text-primary">Portfolio</dt><dd className="mt-2 font-display text-2xl font-semibold text-foreground">{PNEUMATIC_CATEGORIES.length} component groups</dd></div><div className="border-l-2 border-primary/40 pl-4"><dt className="eyebrow text-primary">Technology context</dt><dd className="mt-2 font-display text-2xl font-semibold text-foreground">CKD components</dd></div></dl><div className="mt-9"><ActionLink href="#explorer" variant="outline">See the component explorer</ActionLink></div></Reveal><Reveal delay={120}><figure className="relative isolate overflow-hidden border border-border bg-graphite p-6 sm:p-9"><div className="tech-grid-invert pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"/><ol className="relative space-y-4">{FAMILIES.map((item,index)=><li key={item.label} className="flex items-center gap-4"><span className="font-display text-xs font-semibold tracking-widest text-primary-light">{String(index+1).padStart(2,'0')}</span><span className="h-px flex-1 bg-primary-foreground/20" aria-hidden="true"/><span className="min-w-0 text-right"><span className="block text-sm font-semibold text-primary-foreground">{item.label}</span><span className="block text-xs text-primary-foreground/60">{item.note}</span></span></li>)}</ol><figcaption className="relative mt-7 border-t border-primary-foreground/15 pt-5 text-xs leading-relaxed text-primary-foreground/60">A structured view of the documented pneumatic component portfolio.</figcaption></figure></Reveal></div></Container></section>;
+}
